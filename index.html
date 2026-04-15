@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    background: radial-gradient(circle at top, #1a0000, #000);
+    overflow: hidden;
+    color: white;
+}
+
+#welcomeModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+}
+
+#welcomeBox {
+    width: 520px;
+    max-width: 90vw;
+
+    background: #0b0000;
+    border: 2px solid #ff0033;
+
+    padding: 20px;
+
+    font-family: 'Minecraft', monospace;
+    color: white;
+
+    box-shadow: 0 0 25px rgba(255,0,50,0.4);
+}
+
+#welcomeTitle {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #ff4d6d;
+    text-align: center;
+}
+
+#welcomeText {
+    font-size: 12px;
+    line-height: 1.6;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#welcomeText p {
+    margin-bottom: 10px;
+}
+
+#acceptRow {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+#acceptBtn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+
+    background: #111;
+    border: 1px solid #ff0033;
+    color: white;
+
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#acceptBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ================= LOADING ================= */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-size: 12px;
+}
+
+.dots::after {
+    content: '';
+    animation: dots 1.2s infinite steps(4);
+}
+
+@keyframes dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+}
+
+/* ================= REVEAL ================= */
+#reveal {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 9000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CORAZÓN (máscara) */
+#heartMask {
+    width: 120vmax;
+    height: 120vmax;
+    background: radial-gradient(circle, transparent 30%, black 70%);
+    clip-path: path("M50 85 C20 65, 0 45, 0 25 C0 10, 15 0, 30 0 C40 0, 50 10, 50 20 C50 10, 60 0, 70 0 C85 0, 100 10, 100 25 C100 45, 80 65, 50 85 Z");
+
+    transform: scale(1);
+}
+
+/* animación tipo “Mario reverse” */
+#heartMask.open {
+    animation: openHeart 1.6s ease forwards;
+}
+
+@keyframes openHeart {
+    0% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(0.2); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* ================= MENU ================= */
+#menu {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h1 {
+    margin-bottom: 40px;
+    font-size: 14px;
+    text-shadow: 0 0 10px red;
+}
+
+/* BOTONES PRO */
+button {
+    font-family: inherit;
+    font-size: 10px;
+    padding: 15px;
+    width: 260px;
+    background: #111;
+    border: 2px solid #ff0033;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.2s ease;
+}
+
+/* hover: más grande + glow */
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px red;
+    border-color: #ff3366;
+}
+
+/* pequeño “click feel” */
+button:active {
+    transform: scale(0.98);
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 8px;
+    opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="dots">Cargando</div>
+</div>
+
+<!-- REVEAL MASK -->
+<div id="reveal">
+    <div id="heartMask"></div>
+</div>
+
+<div id="welcomeModal">
+    <div id="welcomeBox">
+
+        <div id="welcomeTitle">BIENVENIDO A ISMAMINT</div>
+
+        <div id="welcomeText">
+
+            <p>
+                ESTE PROYECTO FUE CREADO CON MUCHO AMOR PARA TI PRECIOSA, ANTES DE USAR EL PROGRAMA POR PRIMERA VEZ, LEE ESTO:
+            </p>
+
+            <p>
+                No tiene finalidad comercial. Este programa es una manera de expresar lo mucho que te amo y lo importante que es nuestro tiempo juntos, aca podras ver:
+            </p>
+            <p>
+                cosas que he hecho con mucho amor para ti, junte todo lo que he hecho de programacion y lo mejore para hacerlo una aplicacion completa que puedes usar, ademas de ir ligada con el tiempo real,
+                esta app sera un puente para yo poder expresarte cosas que a veces me cuesta decirte con palabras o para juntar detalles para ti y que siempre los tengas cerca a tu disposicion como en el
+                escritorio de tu computador... POR LO TANTO LA ACTUALIZARE CONSTANTEMENTE CON COSAS NUEVAS, tengo pensado en que puedas ver todos los regalos que te he hecho desde aca, o sorprenderte con
+                regalos nuevos. es decir, los detalles que te de estaran guardados aca esporadicamente mientras lo actualizo, y tu podras verlos cuando quieras. osea la app de ISMAMINT
+            </p>
+
+            <p>
+                Se incluyen representaciones matemáticas reales:
+                <br><br>
+                dA/dt = 1 amor/ms<br>
+            </p>
+
+            <p>
+                El sistema puede ser actualizado en cualquier momento por el desarrollador.
+            </p>
+
+            <p>
+                TÉRMINOS:
+                <br>
+                - Uso personal únicamente<br>
+                - Puede contener contenido increible y real<br>
+                - Aunque seas grosera te lo doy pq te amo<br>
+                - Guapa<br>
+                - Linda<br>
+                - ME ESFORCE MUCHO POR ESTO TE AMOOOOOOOOOOOO (me fallo cuarentamil veces el codigo, casi explota el pc)<br>
+                - Tu pc no va a explotar tranquila<br>
+                - No me hago responsable si te enamoras mas de mi por esta app<br>
+                - No es un virus por si lo crees<br>
+                - Acepta los terminos si me amas<br>
+            </p>
+
+            <p>
+                Esta interfaz será mejorada con el tiempo.
+            </p>
+
+        </div>
+
+        <div id="acceptRow">
+            <input type="checkbox" id="acceptCheck">
+            <label for="acceptCheck">He leído y acepto</label>
+        </div>
+
+        <button id="acceptBtn" disabled onclick="acceptWelcome()">
+            ACEPTAR
+        </button>
+
+    </div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+    <h1>MENU SATÁNICO</h1>
+
+    <button onclick="go('Calculadora1.html')">💞 Tiempo Juntos</button>
+    <button onclick="go('Calculadora2.html')">📊 Tiempo en llamada</button>
+    <button onclick="go('Calculadora3.html')">⚙️ Fórmula Satánica</button>
+
+    <div class="footer">v4.0 ZK Studios copyright © 2026</div>
+</div>
+
+<script>
+
+    function go(file) {
+    window.location.href = file;
+}
+function mostrarMenu() {
+    loader.style.display = "none";
+    reveal.style.display = "none";
+    reveal.style.pointerEvents = "none"; // 🔥 clave anti-bloqueo
+    menu.style.display = "flex";
+}
+
+
+const params = new URLSearchParams(window.location.search);
+const skipLoader = params.get("skipLoader");
+
+const loader = document.getElementById("loading");
+const menu = document.getElementById("menu");
+const reveal = document.getElementById("reveal");
+const heart = document.getElementById("heartMask");
+
+function mostrarMenu() {
+    reveal.style.display = "none";
+reveal.style.pointerEvents = "none";
+    reveal.style.display = "none";   // 🔥 ESTE ERA EL ERROR
+    menu.style.display = "flex";
+}
+
+function playRevealThenShow() {
+    loader.style.display = "none";
+
+    // activar animación del corazón
+    heart.classList.add("open");
+
+    setTimeout(() => {
+        reveal.style.display = "none";
+        menu.style.display = "flex";
+    }, 1600);
+}
+
+if (skipLoader === "1") {
+    // salto directo SIN animación
+    loader.style.display = "none";
+    reveal.style.display = "none";
+    menu.style.display = "flex";
+} else {
+    // flujo normal
+    setTimeout(() => {
+        playRevealThenShow();
+    }, 4000);
+}
+
+const modal = document.getElementById("welcomeModal");
+const check = document.getElementById("acceptCheck");
+const btn = document.getElementById("acceptBtn");
+
+check.addEventListener("change", () => {
+    btn.disabled = !check.checked;
+});
+
+function acceptWelcome() {
+    localStorage.setItem("ismamint_accepted", "true");
+    modal.style.display = "none";
+}
+
+function initWelcome() {
+    const accepted = localStorage.getItem("ismamint_accepted");
+
+    if (accepted === "true") {
+        modal.style.display = "none";
+    } else {
+        modal.style.display = "flex";
+    }
+}
+
+initWelcome();
+
+</script>
+</body>
+</html>

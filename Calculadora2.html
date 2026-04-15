@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #1a0000, #000);
+    font-family: 'Press Start 2P', monospace;
+    color: #ff4d6d;
+    overflow: hidden;
+}
+
+/* contenedor */
+.container {
+    display: grid;
+    gap: 22px;
+    text-align: center;
+    padding: 30px;
+    transform: scale(1.15);
+}
+
+/* título ahora BLANCO y más grande */
+h1 {
+    color: #ffffff;
+    font-size: 18px;
+    text-shadow: 0 0 12px rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+}
+
+/* tarjetas más grandes */
+.card {
+    background: #0d0d0d;
+    padding: 22px;
+    border: 2px solid #ff0033;
+    box-shadow: 0 0 18px rgba(255, 0, 50, 0.6);
+
+    transition: 0.15s ease;
+}
+
+/* hover más vivo */
+.card:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px rgba(255, 0, 50, 0.9);
+}
+
+/* label más legible */
+.label {
+    font-size: 10px;
+    opacity: 0.75;
+    margin-bottom: 10px;
+    color: #ffb3c1;
+}
+
+/* números grandes de verdad */
+.big {
+    font-size: 16px;
+    color: #ff4d6d;
+    text-shadow: 0 0 8px rgba(255,0,50,0.7);
+}
+
+/* scanlines más suaves */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,0,0,0.03),
+        rgba(0,0,0,0.03) 2px,
+        transparent 4px
+    );
+    mix-blend-mode: overlay;
+}
+
+#backBtn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    background: #111;
+    border: 1px solid #ff0033;
+    color: white;
+
+    padding: 8px 10px;
+    font-size: 12px;
+
+    cursor: pointer;
+    z-index: 10000;
+
+    transition: 0.2s;
+}
+
+#backBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff0033;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="backBtn" onclick="volverMenu()">⬅ MENU</div>
+
+<div class="container">
+
+    <h1> TIEMPO EN LLAMADA </h1>
+
+    <div class="card">
+        <div class="label">Formato completo</div>
+        <div class="big" id="hms">...</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Semanas totales</div>
+        <div class="big" id="weeks">...</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Días totales</div>
+        <div class="big" id="days">...</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Minutos totales</div>
+        <div class="big" id="min">...</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Segundos totales</div>
+        <div class="big" id="sec">...</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Milisegundos totales</div>
+        <div class="big" id="ms">...</div>
+    </div>
+
+</div>
+
+<script>
+const inicio = new Date("2026-03-24T00:00:00");
+
+function formatearNumero(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+function actualizarTiempo() {
+    const ahora = new Date();
+    const diff = ahora - inicio;
+
+    const segundosTotales = Math.floor(diff / 1000);
+    const minutosTotales = Math.floor(diff / (1000 * 60));
+    const horas = Math.floor(diff / (1000 * 60 * 60));
+
+    const diasTotales = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const semanasTotales = Math.floor(diasTotales / 7);
+
+    const minutos = Math.floor((diff / (1000 * 60)) % 60);
+    const segundos = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("hms").innerText =
+        `${horas}h ${minutos}m ${segundos}s`;
+
+    document.getElementById("weeks").innerText =
+        `${formatearNumero(semanasTotales)} semanas`;
+
+    document.getElementById("days").innerText =
+        `${formatearNumero(diasTotales)} días`;
+
+    document.getElementById("min").innerText =
+        `${formatearNumero(minutosTotales)} minutos`;
+
+    document.getElementById("sec").innerText =
+        `${formatearNumero(segundosTotales)} segundos`;
+
+    document.getElementById("ms").innerText =
+        `${formatearNumero(diff)} ms`;
+}
+
+function volverMenu() {
+    window.location.href = "index.html?skipLoader=1";
+}
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+}
+
+setInterval(actualizarTiempo, 100);
+actualizarTiempo();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at center, #1a0000 0%, #000 85%);
+    font-family: 'Minecraft', monospace;
+    overflow: hidden;
+    color: #ff4d6d;
+}
+
+/* LOADER */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader-text {
+    font-size: 22px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.loader-bar {
+    width: 300px;
+    height: 10px;
+    background: rgba(255, 77, 77, 0.2);
+    border: 1px solid #ff0033;
+    overflow: hidden;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0033, #ff4d6d);
+}
+
+/* MAIN */
+#mainContent {
+    display: none;
+    width: 600px;
+    max-width: 90vw;
+
+    padding: 18px;
+    background: rgba(15, 0, 0, 0.75);
+    border: 1px solid #ff0033;
+
+    text-align: center;
+}
+
+.formula {
+    font-size: 22px;
+    color: white;
+}
+
+.frase {
+    font-size: 12px;
+    color: #ffb3c1;
+    margin-bottom: 10px;
+}
+
+canvas {
+    width: 100%;
+    height: 260px;
+    display: block;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,0,50,0.3);
+}
+
+.unidad {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+/* BOTÓN INFO */
+#infoBtn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #111;
+    border: 1px solid #ff0033;
+    color: white;
+    padding: 8px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 10000;
+}
+
+#infoBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff0033;
+}
+
+/* PANEL */
+#infoPanel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    height: 100vh;
+
+    background: rgba(10,0,0,0.97);
+    border-left: 2px solid #ff0033;
+
+    padding: 24px;
+    color: #fff;
+
+    transition: 0.35s ease;
+    z-index: 9999;
+    overflow-y: auto;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#infoPanel.open {
+    right: 0;
+}
+
+#infoPanel h2 {
+    color: #ff4d6d;
+    font-size: 16px;
+    margin-bottom: 14px;
+    text-shadow: 0 0 10px rgba(255,0,50,0.4);
+}
+
+#infoPanel p {
+    font-size: 13px;
+    color: #e6e6e6;
+    margin-bottom: 12px;
+}
+
+/* mejora visual de “bloques matemáticos” */
+.math {
+    color: #ffb3c1;
+    font-family: monospace;
+}
+
+#backBtn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    background: #111;
+    border: 1px solid #ff0033;
+    color: white;
+
+    padding: 8px 10px;
+    font-size: 12px;
+
+    cursor: pointer;
+    z-index: 10000;
+
+    transition: 0.2s;
+}
+
+#backBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff0033;
+}
+
+</style>
+</head>
+
+<body>
+
+    <div id="backBtn" onclick="volverMenu()">⬅ MENU</div>
+
+<!-- BOTÓN -->
+<div id="infoBtn" onclick="toggleInfo()">📌 teoría</div>
+
+<!-- PANEL -->
+<div id="infoPanel">
+    <h2>Modelo matemático para graficar el A de Ismael/Aurora</h2>
+    <p>
+    Se define la función:
+    </p>
+    <p class="math">
+    A<sub>Ismael/Aurora</sub>(t) = Graham(∞) + t
+    </p>
+    <p>
+    • A representa el estado del vínculo como función temporal.<br>
+    • ∞ representa crecimiento no acotado del sistema afectivo.<br>
+    • Graham(∞) se usa como manera de graficar la magnitud la cual no es representable en escala humana.
+    </p>
+
+    <p>
+    Interpretación formal:
+    El sistema Ismael/Aurora se modela como un proceso dinámico donde el estado emocional no converge,
+    sino que evoluciona en una escala lineal extratosferica.
+    </p>
+
+    <p>
+    Derivada temporal:
+    </p>
+
+    <p class="math">
+    dA/dt = 1 amor/ms
+    </p>
+
+    <p>
+    Esto representa una tasa constante de incremento del sistema por unidad de tiempo discreta.
+    </p>
+
+    <p>
+    Nota matemática:
+    </p>
+    <p>a 
+    El infinito ademas de ser un valor superior conceptual se usa ya que el infinito en teoria esta en constante expansion a alta velocidad, lo que se asemeja a la naturaleza del amor en este contexto.
+    </p>
+    <p>
+    Graham se logro computar despues de muchos errores, sin embargo se logro sin que se hiciera un agujero negro en el proceso.
+    </p>
+
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-text">Calculando Amor...</div>
+    <div class="loader-bar">
+        <div class="loader-progress" id="loader-progress"></div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+
+    <div class="formula">
+        A<sub>Ismael/Aurora</sub>(t) = ∞ + t<br>
+        dA/dt = 1 amor/ms
+    </div>
+
+    <div class="frase">La formula graficada en PC</div>
+
+    <canvas id="contadorCanvas"></canvas>
+
+    <div class="unidad">amor/ms</div>
+
+</div>
+
+<script>
+
+/* TOGGLE PANEL (FIX REAL) */
+let open = false;
+
+function toggleInfo() {
+    const panel = document.getElementById("infoPanel");
+    open = !open;
+
+    if (open) {
+        panel.classList.add("open");
+    } else {
+        panel.classList.remove("open");
+    }
+}
+
+/* LOADER */
+let progress = 0;
+
+const loaderProgress = document.getElementById("loader-progress");
+const loader = document.getElementById("loader");
+const mainContent = document.getElementById("mainContent");
+
+const loaderInterval = setInterval(() => {
+
+    progress += Math.random() * 12;
+    if (progress > 100) progress = 100;
+
+    loaderProgress.style.width = progress + "%";
+
+    if (progress >= 100) {
+        clearInterval(loaderInterval);
+
+        setTimeout(() => {
+            loader.style.display = "none";
+            mainContent.style.display = "block";
+            ajustarCanvas();
+        }, 250);
+    }
+
+}, 70);
+
+/* CANVAS */
+const fechaInicio = 1757566800000;
+
+const canvas = document.getElementById("contadorCanvas");
+const ctx = canvas.getContext("2d");
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = 260;
+}
+
+window.addEventListener("resize", ajustarCanvas);
+
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const now = Date.now();
+    let t = now - fechaInicio;
+    if (t < 0) t = 0;
+
+    const text = t.toLocaleString("es-CO");
+
+    const digits = text.split("");
+    const slot = canvas.width / Math.max(digits.length, 1);
+
+    let fontSize = Math.min(72, slot * 1.1);
+
+    ctx.font = `bold ${fontSize}px Minecraft`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#ff0033";
+    ctx.shadowBlur = 10;
+
+    const startX = canvas.width / 2 - (slot * digits.length) / 2 + slot / 2;
+
+    digits.forEach((d, i) => {
+        ctx.fillText(d, startX + i * slot, canvas.height / 2);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+function start() {
+    ajustarCanvas();
+    animate();
+}
+
+start();
+
+function volverMenu() {
+    window.location.href = "index.html?skipLoader=1";
+}
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+}
+
+</script>
+
+</body>
+</html>

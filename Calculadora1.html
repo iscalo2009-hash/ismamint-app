@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+    #emotionLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background: radial-gradient(
+        circle at top,
+        rgba(255, 80, 120, 0.15),
+        transparent 70%
+    );
+
+    transition: background 6s ease;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    color: #fff;
+    text-align: center;
+    background: radial-gradient(circle at top, #1a0000, #000);
+    ::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* 👈 CLAVE: lo manda al fondo */
+    pointer-events: none;
+width: 90%;
+max-width: 900px;
+
+
+}
+}
+
+h1 {
+    position: relative;
+    z-index: 9999;
+    isolation: isolate;
+    color: #ffffff !important;
+}
+
+nav { margin: 15px; }
+
+button {
+    font-family: inherit;
+    font-size: 10px;
+    padding: 10px;
+    margin: 3px;
+    background: #111;
+    color: #fff;
+    border: 1px solid #ff0033;
+}
+
+.section { display: none; padding: 20px; }
+.active { display: block; }
+
+.card {
+    position: relative;
+    margin: 14px auto;
+    padding: 18px 16px;
+    width: 300px;
+    min-height: 90px;
+
+    background: #0d0d0d;
+    border: 2px solid #ff0033;
+    box-shadow: 0 0 15px rgba(255,0,50,0.4);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow-wrap: break-word;
+}
+
+/* PRECISIÓN MÁS GRANDE */
+#precise .card {
+    width: 360px;
+    background: linear-gradient(145deg, #120000, #000);
+}
+
+.label {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+/* SOLO NÚMEROS */
+.number {
+    font-size: 16px;
+    color: #ff4d6d;
+}
+
+/* TOOLTIP */
+.tooltip {
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #000;
+    border: 2px solid #ff0033;
+    padding: 10px 12px;
+
+    font-size: 9px;
+    line-height: 1.4;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.15s;
+
+    max-width: 320px;
+    width: max-content;
+
+    text-align: center;
+    white-space: normal;
+
+    box-shadow: 0 0 10px red;
+}
+.card:hover .tooltip {
+    opacity: 1;
+}
+/* 💓 base pulse */
+@keyframes pulse {
+    0%   { transform: scale(1); box-shadow: 0 0 15px rgba(255,0,50,0.4); }
+    50%  { transform: scale(1.04); box-shadow: 0 0 25px rgba(255,0,50,0.7); }
+    100% { transform: scale(1); box-shadow: 0 0 15px rgba(255,0,50,0.4); }
+}
+
+/* clase base activada por JS */
+/* 💓 pulse SOLO en hover */
+.card {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    animation: pulse var(--speed, 2s) infinite ease-in-out;
+    transform-origin: center;
+}
+
+/* 💓 base pulse */
+@keyframes pulse {
+    0%   { transform: scale(1); box-shadow: 0 0 15px rgba(255,0,50,0.4); }
+    50%  { transform: scale(1.04); box-shadow: 0 0 25px rgba(255,0,50,0.7); }
+    100% { transform: scale(1); box-shadow: 0 0 15px rgba(255,0,50,0.4); }
+}
+
+#backBtn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    background: #111;
+    border: 1px solid #ff0033;
+    color: white;
+
+    padding: 8px 10px;
+    font-size: 12px;
+
+    cursor: pointer;
+    z-index: 10000;
+
+    transition: 0.2s;
+}
+
+#backBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff0033;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<h1>CALCULADORA ISMAMINT</h1>
+
+<div id="backBtn" onclick="volverMenu()">⬅ MENU</div>
+<nav>
+<button onclick="show('home')">Principal</button>
+<button onclick="show('years')">Escala larga</button>
+<button onclick="show('hours')">Horas</button>
+<button onclick="show('precise')">Precisión</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+<div class="card">
+<div class="label" id="label_months"></div>
+<div id="months" class="number"></div>
+<div class="tooltip" id="tip_months"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_days"></div>
+<div id="days" class="number"></div>
+<div class="tooltip" id="tip_days"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_min"></div>
+<div id="min" class="number"></div>
+<div class="tooltip" id="tip_min"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_sec"></div>
+<div id="sec" class="number"></div>
+<div class="tooltip" id="tip_sec"></div>
+</div>
+
+</div>
+
+<!-- YEARS -->
+<div id="years" class="section">
+
+<div class="card">
+<div class="label" id="label_years"></div>
+<div id="years_v" class="number"></div>
+<div class="tooltip" id="tip_years"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_decades"></div>
+<div id="decades" class="number"></div>
+<div class="tooltip" id="tip_decades"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_centuries"></div>
+<div id="centuries" class="number"></div>
+<div class="tooltip" id="tip_centuries"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_millennia"></div>
+<div id="millennia" class="number"></div>
+<div class="tooltip" id="tip_millennia"></div>
+</div>
+
+</div>
+
+<!-- HOURS -->
+<div id="hours" class="section">
+
+<div class="card">
+<div class="label" id="label_hours"></div>
+<div id="hours_v" class="number"></div>
+<div class="tooltip" id="tip_hours"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_min2"></div>
+<div id="min2" class="number"></div>
+<div class="tooltip" id="tip_min2"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_sec2"></div>
+<div id="sec2" class="number"></div>
+<div class="tooltip" id="tip_sec2"></div>
+</div>
+
+</div>
+
+<!-- PRECISION -->
+<div id="precise" class="section">
+
+<div class="card">
+<div class="label" id="label_ms"></div>
+<div id="ms" class="number"></div>
+<div class="tooltip" id="tip_ms"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_micro"></div>
+<div id="micro" class="number"></div>
+<div class="tooltip" id="tip_micro"></div>
+</div>
+
+<div class="card">
+<div class="label" id="label_nano"></div>
+<div id="nano" class="number"></div>
+<div class="tooltip" id="tip_nano"></div>
+</div>
+
+
+</div>
+
+<script>
+const inicio = new Date(2025,10,3,1,36,0);
+
+const start = 0.43; // tu presente real (ya vivido)
+const step = 0.25;  // cada 3 meses
+
+const colorStages = [
+    // 🔴 INICIO (presente)
+    { limit: start + step * 0, color: "#c94b6b" },
+
+    // 💗 3 meses
+    { limit: start + step * 1, color: "#c85c74" },
+    { limit: start + step * 2, color: "#c66a7f" },
+    { limit: start + step * 3, color: "#c26f86" },
+
+    // 🌸 1 año
+    { limit: start + step * 4, color: "#b96b90" },
+    { limit: start + step * 5, color: "#ae6c9a" },
+    { limit: start + step * 6, color: "#a36da4" },
+    { limit: start + step * 7, color: "#986db0" },
+
+    // 💜 2 años
+    { limit: start + step * 8, color: "#8c6dbc" },
+    { limit: start + step * 9, color: "#7f6cc8" },
+    { limit: start + step * 10, color: "#736bd4" },
+    { limit: start + step * 11, color: "#676ae0" },
+
+    // 🌌 3 años
+    { limit: start + step * 12, color: "#5b68e8" },
+    { limit: start + step * 13, color: "#5066ef" },
+    { limit: start + step * 14, color: "#4663f2" },
+
+    // 🫀 4 años
+    { limit: start + step * 15, color: "#3e5de0" },
+    { limit: start + step * 16, color: "#3655d0" },
+
+    // 🧠 5 años (final estable)
+    { limit: start + step * 17, color: "#2f4fbf" },
+    { limit: start + step * 18, color: "#2a47aa" },
+    { limit: start + step * 19, color: "#243d95" }
+];
+
+// qué tan lento cambia TODO (más alto = más lento)
+const colorLerpSpeed = 0.00000002; 
+
+function lerpColor(a, b, t) {
+    const ah = parseInt(a.replace("#", ""), 16),
+          bh = parseInt(b.replace("#", ""), 16);
+
+    const ar = ah >> 16,
+          ag = (ah >> 8) & 0xff,
+          ab = ah & 0xff;
+
+    const br = bh >> 16,
+          bg = (bh >> 8) & 0xff,
+          bb = bh & 0xff;
+
+    const rr = ar + (br - ar) * t;
+    const rg = ag + (bg - ag) * t;
+    const rb = ab + (bb - ab) * t;
+
+    return `rgb(${rr | 0}, ${rg | 0}, ${rb | 0})`;
+}
+
+const el = {};
+document.querySelectorAll("[id]").forEach(e => el[e.id] = e);
+
+function show(id){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function f(n,d=0){
+    return n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+
+function update(){
+    const now = Date.now();
+    const diff = now - inicio;
+
+    const sec = diff/1000;
+    const min = sec/60;
+    const hrs = min/60;
+    const dias = hrs/24;
+
+    const meses = dias/30;
+    const años = dias/365;
+
+   // suavizado SOLO visual (no afecta base)
+const t = performance.now() * 0.01;
+
+const micro = diff * 1000 + Math.sin(t) * 800;
+const nano = diff * 1000000 + Math.cos(t) * 100000000;
+
+    // 🔥 LABELS LIMPIOS
+    el.label_months.innerText = "Meses";
+    el.label_days.innerText = "Días";
+    el.label_min.innerText = "Minutos";
+    el.label_sec.innerText = "Segundos";
+
+    el.label_years.innerText = "Años";
+    el.label_decades.innerText = "Décadas";
+    el.label_centuries.innerText = "Siglos";
+    el.label_millennia.innerText = "Milenios";
+
+    el.label_hours.innerText = "Horas";
+    el.label_min2.innerText = "Minutos";
+    el.label_sec2.innerText = "Segundos";
+
+    el.label_ms.innerText = "Milisegundos";
+    el.label_micro.innerText = "Microsegundos";
+    el.label_nano.innerText = "Nanosegundos";
+
+    // 🔢 SOLO NÚMEROS EN CAJAS
+    el.months.innerText = f(meses,1);
+    el.days.innerText = f(dias,2);
+    el.min.innerText = f(min,2);
+    el.sec.innerText = f(sec,2);
+
+    el.years_v.innerText = f(años,5);
+    el.decades.innerText = f(años/10,6);
+    el.centuries.innerText = f(años/100,8);
+    el.millennia.innerText = f(años/1000,10);
+
+    el.hours_v.innerText = f(hrs,2);
+    el.min2.innerText = f(min,2);
+    el.sec2.innerText = f(sec,2);
+
+    el.ms.innerText = f(diff);
+    el.micro.innerText = f(micro);
+    el.nano.innerText = f(nano);
+
+    // 🧠 TOOLTIP (frase completa)
+    el.tip_months.innerText = `Llevamos ${f(meses,1)} meses juntos, te lo puedes creer?`;
+    el.tip_days.innerText = `Solo ${f(dias,2)} días, parece poco`;
+    el.tip_min.innerText = `eres mi novia desde hace ${f(min,2)} minutos`;
+    el.tip_sec.innerText = `si sabes que te amo mucho? llevamos juntos ${f(sec,2)} segundos`;
+
+    el.tip_years.innerText = `no importa cuando lo veas, hace falta saber que llevamos ${f(años,5)} años`;
+    el.tip_decades.innerText = `el tiempo parece corto, solo llevamos ${f(años/10,6)} décadas`;
+    el.tip_centuries.innerText = `como no, hace falta saber que llevamos ${f(años/100,8)} siglos`;
+    el.tip_millennia.innerText = `Si, planeo que esto funcione hasta llevar milenios, llevamos ${f(años/1000,10)} milenios`;
+
+    el.tip_hours.innerText = `${f(hrs,2)} horas siendo novios`;
+    el.tip_min2.innerText = `querias saber que llevamos ${f(min,2)} minutos? pues aquí lo tienes`;
+    el.tip_sec2.innerText = `jmm, mas exacto para que sepas que llevamos ${f(sec,2)} segundos`;
+
+    el.tip_ms.innerText = `Grosera, quieres la medida milimetrica? solo ${f(diff)} ms`;
+    el.tip_micro.innerText = `Se nota que eres arquitecta, si, si llevamos ${f(micro)} µs`;
+    el.tip_nano.innerText = `Si mi amor, hacia falta saber los nanosegundos tambien, llevamos ${f(nano)} ns`;
+}
+
+const pulseMap = {
+    months: 4,
+    days: 2.5,
+    min: 1.5,
+    sec: 1.2,
+
+    years_v: 6,
+    decades: 7.5,
+    centuries: 10,
+    millennia: 50,
+
+    hours_v: 2,
+    min2: 1.5,
+    sec2: 1.2,
+
+    ms: 0.6,
+    micro: 0.5,
+    nano: 0.2
+};
+
+// solo setear variable CSS
+Object.keys(pulseMap).forEach(id => {
+    const card = el[id]?.parentElement;
+    if (card) {
+        card.style.setProperty("--speed", pulseMap[id] + "s");
+    }
+});
+
+const audioSpeedMap = {
+    months: 0.7,
+    days: 0.8,
+    min: 1,
+    sec: 1.2,
+
+    years_v: 0.2,
+    decades: 0.1,
+    centuries: 0.09,
+    millennia: 0.05,
+
+    hours_v: 0.5,
+    min2: 0.7,
+    sec2: 0.8,
+
+    ms: 1,
+    micro: 1.3,
+    nano: 3
+};
+
+// conectar hover → sonido
+Object.keys(audioSpeedMap).forEach(id => {
+    const card = el[id]?.parentElement;
+    if (!card) return;
+
+    card.addEventListener("mouseenter", () => {
+        playHeartbeat(audioSpeedMap[id]);
+    });
+});
+
+// 🌈 PROGRESIÓN DE COLOR GLOBAL
+const years = (Date.now() - inicio) / (1000 * 60 * 60 * 24 * 365);
+
+// buscar etapa actual
+let current = colorStages[0];
+let next = colorStages[colorStages.length - 1];
+
+for (let i = 0; i < colorStages.length - 1; i++) {
+    if (years >= colorStages[i].limit && years < colorStages[i + 1].limit) {
+        current = colorStages[i];
+        next = colorStages[i + 1];
+        break;
+    }
+}
+
+// cuánto avanzó dentro del tramo
+const span = next.limit - current.limit;
+const t = Math.min(1, (years - current.limit) / span);
+
+// suavizado extremo (lo que pediste: MUY lento)
+const smoothT = Math.pow(t, 6);
+
+// color final
+const color = lerpColor(current.color, next.color, smoothT);
+
+// aplicar al sistema
+document.body.style.background =
+    `radial-gradient(circle at top, ${color}, #000)`;
+
+document.querySelectorAll(".card").forEach(c => {
+    c.style.borderColor = color;
+    c.style.boxShadow = `0 0 15px ${color}66`;
+});
+
+document.querySelector("h1").style.textShadow = `0 0 10px ${color}`;
+document.querySelector("h1").style.color = color;
+
+function volverMenu() {
+    window.location.href = "index.html?skipLoader=1";
+}
+
+function ajustarCanvas() {
+    const rect = canvas.getBoundingClientRect();
+
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+}
+
+setInterval(update, 50);
+update();
+</script>
+
+</body>
+</html>
